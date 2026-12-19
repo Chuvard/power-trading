@@ -1,0 +1,397 @@
+{
+  "project": "Power Trading: short-term power price forecasting, battery optimisation and intraday trading",
+  "zone": "synthetic DE-LU, 15-minute MTU",
+  "period": {
+    "start": "2025-01-01",
+    "end": "2025-12-31",
+    "test_start": "2025-09-01",
+    "n_quarter_hours": 35040,
+    "test_days": 122
+  },
+  "market": {
+    "da_mean": 92.60951307869476,
+    "da_std": 41.99172972131118,
+    "da_p05": -6.929113831898341,
+    "da_p95": 141.22399050021366,
+    "da_max": 1043.0372145009205,
+    "da_min": -68.61263029668544,
+    "neg_share": 0.06406963470319635,
+    "neg_hours": 561.25,
+    "daily_spread_mean": 93.06280538293029,
+    "id_da_spread_sd": 12.573398097776186,
+    "imb_da_spread_sd": 25.87922770753407,
+    "load_mean": 54.921361696645505,
+    "res_share": 0.40779814218664323,
+    "gas_mean": 36.15085230798708,
+    "co2_mean": 71.52234638472261
+  },
+  "market_test": {
+    "da_mean": 92.54867442797784,
+    "da_std": 45.46694663991353,
+    "da_p05": -16.57423186224103,
+    "da_p95": 150.1434403858307,
+    "da_max": 415.20917965377464,
+    "da_min": -68.61263029668544,
+    "neg_share": 0.0895662568306011,
+    "neg_hours": 262.25,
+    "daily_spread_mean": 90.0509574987946,
+    "id_da_spread_sd": 9.529607966719585,
+    "imb_da_spread_sd": 23.112234344467318,
+    "load_mean": 56.452608246143086,
+    "res_share": 0.41623223105527385,
+    "gas_mean": 36.82516985463494,
+    "co2_mean": 71.1413650203043
+  },
+  "forecast": {
+    "naive_week": {
+      "mae": 39.626626361436486,
+      "rmse": 58.410039719796494,
+      "rmae": 1.0,
+      "bias": 1.4484682547716323,
+      "intraday_rank_corr": 0.500991789936223
+    },
+    "naive_day": {
+      "mae": 25.59091290015889,
+      "rmse": 40.744974206494746,
+      "rmae": 0.6458009487545789,
+      "bias": 0.6934276449698042,
+      "intraday_rank_corr": 0.4639683383293455
+    },
+    "ridge": {
+      "mae": 13.541388484563038,
+      "rmse": 17.85531638376094,
+      "rmae": 0.3417244849725874,
+      "bias": 2.0234807201775054,
+      "intraday_rank_corr": 0.8063088736290617
+    },
+    "p50": {
+      "mae": 9.593341083935863,
+      "rmse": 12.516125941938563,
+      "rmae": 0.24209330858586114,
+      "bias": 1.7032643797473614,
+      "intraday_rank_corr": 0.7929565778380617
+    },
+    "quantiles": {
+      "pinball_p10": 1.9982139556721719,
+      "pinball_p50": 4.796670541967932,
+      "pinball_p90": 2.3837433109891184,
+      "coverage_80": 0.8773907103825137,
+      "coverage_80_uncalibrated": 0.39668715846994534,
+      "conformal_widening": 11.8306369878572,
+      "width_80": 36.83321008831387
+    },
+    "n_train": 22656,
+    "n_test": 11712,
+    "ridge_top_features": [
+      [
+        "res_load_pos",
+        -42.82539956668429
+      ],
+      [
+        "res_x_cost",
+        31.948802693380518
+      ],
+      [
+        "res_load",
+        25.049330470202577
+      ],
+      [
+        "solar_da",
+        -15.981912056618373
+      ],
+      [
+        "load_da",
+        10.738054070910646
+      ],
+      [
+        "wind_da",
+        -10.646401425578583
+      ],
+      [
+        "res_load_sq",
+        9.736576327604437
+      ],
+      [
+        "res_rank",
+        -5.762832544634549
+      ]
+    ]
+  },
+  "battery": {
+    "days": 122,
+    "total_eur": {
+      "pf_da": 140174.25767413375,
+      "fc_da": 118007.45669465623,
+      "fc_da_id": 141948.6103500236,
+      "pf_da_id": 156263.0265877984,
+      "fixed": 33156.44173576915
+    },
+    "eur_per_mw_year": {
+      "pf_da": 41937.38036972035,
+      "fc_da": 35305.509584876665,
+      "fc_da_id": 42468.23178504805,
+      "pf_da_id": 46750.82352831673,
+      "fixed": 9919.755109471917
+    },
+    "capture_vs_pf_da": {
+      "pf_da": 1.0,
+      "fc_da": 0.8418625406170569,
+      "fc_da_id": 1.0126581920627304,
+      "pf_da_id": 1.1147769153953115,
+      "fixed": 0.23653730924581512
+    },
+    "avg_cycles_per_day": 1.4176886760942404,
+    "id_traded_mwh_per_day": 48.19444511109848,
+    "share_days_id_uplift_positive": 1.0,
+    "daily_value_p05": 110.4869945199598,
+    "daily_value_mean": 1163.5131995903573,
+    "daily_value_p95": 2948.7669015824085,
+    "worst_day": -57.40634572070704,
+    "config": {
+      "power_mw": 10.0,
+      "energy_mwh": 20.0,
+      "rt_efficiency": 0.88,
+      "max_cycles_per_day": 2.0,
+      "degradation_eur_mwh": 6.0
+    }
+  },
+  "intraday": {
+    "total_pnl": 7033.2420999277,
+    "days": 122,
+    "sharpe_daily_ann": 3.7824713338389713,
+    "hit_rate": 0.5432364549695012,
+    "share_qh_traded": 0.2379610655737705,
+    "mwh_traded": 2356.0038145643643,
+    "eur_per_mwh": 2.985242237915552,
+    "max_drawdown": -1131.8813347563387,
+    "winning_days": 0.6311475409836066,
+    "best_day": 2139.4916030649,
+    "pnl_ex_best3_days": 2382.5864744029523,
+    "sharpe_ex_best3_days": 2.5548967849986384,
+    "worst_day": -586.6380122615279,
+    "stopped_days": 0,
+    "share_qh_steep": 0.05976775956284153,
+    "share_pnl_steep": 0.838117501492918,
+    "config": {
+      "max_position_mw": 25.0,
+      "cost_eur_mwh": 1.0,
+      "threshold_eur_mwh": 3.0,
+      "impact_eur_mwh_per_mw": 0.04,
+      "daily_loss_limit_eur": 6000.0
+    },
+    "corr_pred_real": 0.2914759732537348,
+    "hit_rate_sign": 0.5838456284153005,
+    "revision_corr_train": 0.2095321598396378
+  },
+  "risk": {
+    "battery": {
+      "mean": 1163.5131995903573,
+      "std": 853.2017989892299,
+      "var95": -110.4869945199598,
+      "cvar95": -49.32152545044935,
+      "worst_day": -57.40634572070704,
+      "best_day": 3936.424174185891,
+      "max_drawdown": -57.40634572070849,
+      "share_losing_days": 0.00819672131147541,
+      "sharpe_ann": 26.05349460433426
+    },
+    "intraday": {
+      "mean": 57.649525409243445,
+      "std": 289.98751014874983,
+      "var95": 132.34329358772126,
+      "cvar95": 279.63182389580464,
+      "worst_day": -586.6380122615279,
+      "best_day": 2139.4916030649,
+      "max_drawdown": -1131.8813347563387,
+      "share_losing_days": 0.36885245901639346,
+      "sharpe_ann": 3.7980692199466084
+    },
+    "combined": {
+      "mean": 1221.1627249996009,
+      "std": 986.4141565802768,
+      "var95": -123.81022741765985,
+      "cvar95": -57.52697038737671,
+      "worst_day": -38.114909587966906,
+      "best_day": 5905.441447550431,
+      "max_drawdown": -38.114909587966395,
+      "share_losing_days": 0.00819672131147541,
+      "sharpe_ann": 23.6516081477655
+    },
+    "corr_battery_intraday": 0.3252934508950862,
+    "outage": {
+      "outage_day_pnl_mean": 185.42353129675448,
+      "outage_day_pnl_p05": -443.98894374809,
+      "outage_day_pnl_worst": -937.9110584861685,
+      "loss_vs_normal_day_mean": 781.8507039053458,
+      "loss_vs_normal_day_p95": 2252.446309534981,
+      "share_outage_days_negative": 0.3114754098360656
+    }
+  },
+  "stress": [
+    {
+      "scenario": "base",
+      "da_mean": 92.54867442797784,
+      "neg_hours": 262.25,
+      "daily_spread": 90.0509574987946,
+      "p95": 150.1434403858307,
+      "battery_pf_eur_mw_yr": 41937.38036972037,
+      "battery_fixed_eur_mw_yr": 9919.755109471915,
+      "battery_vs_base": 0.0
+    },
+    {
+      "scenario": "gas +50%",
+      "da_mean": 117.92742125583669,
+      "neg_hours": 259.25,
+      "daily_spread": 108.28355807385245,
+      "p95": 189.82757670482044,
+      "battery_pf_eur_mw_yr": 50362.23607466733,
+      "battery_fixed_eur_mw_yr": 13027.61702508989,
+      "battery_vs_base": 0.200891320122367
+    },
+    {
+      "scenario": "CO2 +40%",
+      "da_mean": 106.90862805200098,
+      "neg_hours": 261.5,
+      "daily_spread": 93.7147207295552,
+      "p95": 162.47825416778403,
+      "battery_pf_eur_mw_yr": 42026.64872766253,
+      "battery_fixed_eur_mw_yr": 9386.565845262798,
+      "battery_vs_base": 0.0021286107323625902
+    },
+    {
+      "scenario": "solar 130 GW",
+      "da_mean": 90.65657590846453,
+      "neg_hours": 276.75,
+      "daily_spread": 96.23545341993564,
+      "p95": 148.8757827534482,
+      "battery_pf_eur_mw_yr": 45885.89529476927,
+      "battery_fixed_eur_mw_yr": 12387.746228198175,
+      "battery_vs_base": 0.09415263638879567
+    },
+    {
+      "scenario": "wind -25%",
+      "da_mean": 102.19466663176145,
+      "neg_hours": 71.75,
+      "daily_spread": 83.92339851240136,
+      "p95": 153.86639144357284,
+      "battery_pf_eur_mw_yr": 35783.7101887745,
+      "battery_fixed_eur_mw_yr": 10082.905442985992,
+      "battery_vs_base": -0.14673472989240266
+    },
+    {
+      "scenario": "interconnectors -40%",
+      "da_mean": 102.28701638976572,
+      "neg_hours": 309.75,
+      "daily_spread": 218.16724904865976,
+      "p95": 177.6174705707538,
+      "battery_pf_eur_mw_yr": 109003.25654073777,
+      "battery_fixed_eur_mw_yr": 34664.76975560513,
+      "battery_vs_base": 1.599190878871402
+    },
+    {
+      "scenario": "load +5%",
+      "da_mean": 101.04775483334055,
+      "neg_hours": 222.75,
+      "daily_spread": 151.25567677707113,
+      "p95": 168.5884314605683,
+      "battery_pf_eur_mw_yr": 71148.50681264634,
+      "battery_fixed_eur_mw_yr": 21389.50380850936,
+      "battery_vs_base": 0.6965415146439855
+    }
+  ],
+  "config": {
+    "market": {
+      "start": "2025-01-01",
+      "days": 365,
+      "seed": 20261219,
+      "solar_gw": 100.0,
+      "wind_gw": 74.0,
+      "mustrun_gw": 9.0,
+      "fleet": {
+        "lignite": [
+          12.0,
+          "lignite",
+          0.33,
+          0.43,
+          0.4,
+          5.0
+        ],
+        "hard_coal": [
+          8.0,
+          "coal",
+          0.34,
+          0.46,
+          0.34,
+          4.0
+        ],
+        "ccgt": [
+          17.0,
+          "gas",
+          0.46,
+          0.6,
+          0.2,
+          3.0
+        ],
+        "ocgt": [
+          7.0,
+          "gas",
+          0.28,
+          0.4,
+          0.2,
+          4.0
+        ],
+        "oil": [
+          2.0,
+          "oil",
+          0.28,
+          0.36,
+          0.27,
+          6.0
+        ]
+      },
+      "lignite_eur_mwh_th": 6.0,
+      "coal_eur_mwh_th": 11.0,
+      "oil_eur_mwh_th": 55.0,
+      "gas_start": 36.0,
+      "co2_start": 72.0,
+      "interconnector_gw": 12.0,
+      "storage_gw": 4.0,
+      "scarcity_gw": 6.0,
+      "price_floor": -500.0,
+      "price_cap": 4000.0,
+      "wind_err": 0.055,
+      "solar_err": 0.04,
+      "load_err": 0.012,
+      "revision_momentum": 0.32,
+      "latent_daily": 8.0,
+      "latent_qh": 6.0,
+      "da_noise": 4.0,
+      "id_noise": 4.0,
+      "neighbour_shock_daily": 13.0,
+      "neighbour_shock_qh": 7.0,
+      "avail_unpublished": 0.02
+    },
+    "battery": {
+      "power_mw": 10.0,
+      "energy_mwh": 20.0,
+      "rt_efficiency": 0.88,
+      "soc_min": 0.05,
+      "soc_max": 0.95,
+      "soc_start": 0.5,
+      "max_cycles_per_day": 2.0,
+      "degradation_eur_mwh": 6.0,
+      "id_trading_cost_eur_mwh": 0.35
+    },
+    "strategy": {
+      "max_position_mw": 25.0,
+      "cost_eur_mwh": 1.0,
+      "impact_eur_mwh_per_mw": 0.04,
+      "threshold_eur_mwh": 3.0,
+      "daily_loss_limit_eur": 6000.0
+    },
+    "test_start": "2025-09-01",
+    "out_dir": "outputs"
+  },
+  "runtime_sec": 32.1,
+  "disclaimer": "Research prototype on synthetic, seeded data shaped like the German-Luxembourg market. Figures show how the machinery behaves, not a forecast of real revenues. Not investment advice."
+}
